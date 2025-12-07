@@ -1,4 +1,3 @@
-```markdown
 # Task Tracker REST API (Spring Boot)
 
 Simple task tracker implemented as a REST API using Spring Boot.  
