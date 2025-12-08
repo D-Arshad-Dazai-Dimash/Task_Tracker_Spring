@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 @Service
@@ -28,6 +29,22 @@ public class TaskService {
         return task;
     }
 
+    public Task update(int id , String newDescription){
+        for (Task t: tasks){
+            if(t.getId() == id){
+                t.setDescription(newDescription);
+                t.setUpdatedAt(LocalDateTime.now());
+                return t;
+            }
+        }
+        return null;
+    }
+
+    public boolean delete(int id) {
+        return tasks.removeIf(t -> t.getId() == id);
+    }
+
+
     public List<Task> findByStatus(StatusOfProgress status){
         List<Task> result = new ArrayList<>();
         for (Task task: tasks){
@@ -36,5 +53,16 @@ public class TaskService {
             }
         }
         return result;
+    }
+
+    public Task changeStatus(int id , StatusOfProgress newStatus){
+        for (Task t:tasks) {
+            if (t.getId() == id){
+                t.setStatus(newStatus);
+                t.setUpdatedAt(LocalDateTime.now());
+                return t;
+            }
+        }
+        return null;
     }
 }
